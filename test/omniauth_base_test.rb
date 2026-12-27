@@ -381,7 +381,7 @@ describe "Rodauth omniauth_base feature" do
     it "stores OmniAuth data in JWT token when using #{sessions} sessions" do
       rodauth do
         enable :omniauth_base, :jwt
-        jwt_secret "secret"
+        jwt_secret "secret" * 6
         omniauth_provider RedirectStrategy, name: "developer"
         check_csrf? false
       end
@@ -426,7 +426,7 @@ describe "Rodauth omniauth_base feature" do
   it "allow default rack session in JWT mode" do
     rodauth do
       enable :omniauth_base, :jwt, :login
-      jwt_secret "secret"
+      jwt_secret "secret" * 6
       omniauth_provider RedirectStrategy, name: "developer"
     end
     roda(json: true, sessions: false) do |r|
